@@ -1,0 +1,52 @@
+<main class="game-page">
+  <section class="game-header">
+    <h1>Juego de Memoria</h1>
+    <button mat-stroked-button type="button" (click)="startNewGame()">
+      Reiniciar
+    </button>
+  </section>
+
+  <mat-card appearance="outlined" class="game-status-card">
+    <section class="game-status">
+      <p class="status-line">{{ turnMessage() }}</p>
+      <p class="status-line">Movimientos: {{ moves() }}</p>
+
+      @if (isEvaluating()) {
+        <div class="evaluating-state" aria-live="polite">
+          <mat-spinner diameter="20" aria-label="Evaluando turno" />
+          <span>Evaluando jugada...</span>
+        </div>
+      }
+
+      @if (errorMessage()) {
+        <p class="error-line">{{ errorMessage() }}</p>
+      }
+
+      @if (lastTurnResult(); as result) {
+        <p class="status-line">
+          @if (result.isMatch) {
+            Pareja encontrada.
+          } @else {
+            No fue pareja. Intenta nuevamente.
+          }
+        </p>
+      }
+
+      @if (isFinished() && gameSummary(); as summary) {
+        <p class="finish-line">
+          Partida completada en {{ summary.totalMoves }} movimientos.
+        </p>
+      }
+    </section>
+  </mat-card>
+
+  <section class="card-grid" aria-label="Tablero de cartas">
+    @for (card of cards(); track trackByCardId($index, card)) {
+      <app-memory-card
+        [card]="card"
+        [disabled]="!canInteract(card)"
+        (selectCard)="onSelectCard($event)"
+      />
+    }
+  </section>
+</main>
