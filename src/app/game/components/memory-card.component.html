@@ -5,5 +5,11 @@
   (click)="onSelect()"
   [attr.aria-label]="getAriaState()"
 >
-  <span>{{ getLabel() }}</span>
+  <span class="card-content">
+    @if (getImageSrc(); as imageSrc) {
+      <img class="card-image" [src]="imageSrc" alt="" />
+    } @else {
+      <span class="card-label">{{ getLabel() }}</span>
+    }
+  </span>
 </button>

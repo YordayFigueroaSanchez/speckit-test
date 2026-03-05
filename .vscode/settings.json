@@ -11,7 +11,13 @@
         ".specify/scripts/powershell/": true,
         "git rev-parse": true,
         "npx ng": true,
-        "npm install": true
+        "npm install": true,
+        "git fetch": true,
+        "git ls-remote": true,
+        "ForEach-Object": true,
+        "Test-Path": true,
+        "Move-Item": true,
+        "ConvertTo-Json": true
     }
 }
 
